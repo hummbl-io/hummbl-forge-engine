@@ -164,10 +164,7 @@ impl Lockfile {
             forge_core::config::EngineConfig::Forge2d { .. } => "forge2d",
             forge_core::config::EngineConfig::Ue5 { .. } => "ue5",
         };
-        if self.engine.kind != expected_kind {
-            return false;
-        }
-        true
+        self.engine.kind == expected_kind
     }
 }
 
